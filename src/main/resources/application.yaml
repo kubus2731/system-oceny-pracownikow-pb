@@ -13,3 +13,6 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+jwt:
+  secret: 0wmdYRDH62xzt1DLgqADjb2dRGdqBU1DT8HF2/u81Pg=
+  expiration-ms: 3600000
