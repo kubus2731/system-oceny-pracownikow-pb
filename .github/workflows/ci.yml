@@ -42,6 +42,19 @@ jobs:
           java-version: '21'
           cache: 'maven'
 
+      - name: Wait for PostgreSQL
+        run: |
+          for i in $(seq 1 30); do
+            if (echo > /dev/tcp/"${DB_HOST}"/"${DB_PORT}") 2>/dev/null; then
+              echo "PostgreSQL is ready"
+              exit 0
+            fi
+            echo "Waiting for PostgreSQL... (${i}/30)"
+            sleep 2
+          done
+          echo "PostgreSQL did not become ready in time" >&2
+          exit 1
+
       - name: Build and verify with Maven
         run: |
           chmod +x mvnw
