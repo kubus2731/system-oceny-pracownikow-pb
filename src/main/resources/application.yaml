@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/soopu_db
-    username: postgres
-    password: haslo
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:soopu_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:haslo}
   jpa:
     hibernate:
       ddl-auto: validate
