@@ -83,7 +83,7 @@ body:has(.admin-users-page) {
 
 .admin-users-table {
   width: 100%;
-  min-width: 900px;
+  min-width: 1080px;
   border-collapse: separate;
   border-spacing: 0;
   text-align: left;
@@ -170,6 +170,108 @@ body:has(.admin-users-page) {
   border: 0;
 }
 
+/* Przycisk edycji wiersza */
+
+.admin-users-edit {
+  min-height: 36px;
+  padding: 6px 14px;
+
+  background: #ffffff;
+  color: #166534;
+  border: 1px solid #b8ccbf;
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.admin-users-edit:hover {
+  background: #edf7f0;
+  border-color: var(--admin-users-green);
+}
+
+.admin-users-edit:focus-visible {
+  outline: 3px solid var(--admin-users-green);
+  outline-offset: 4px;
+}
+
+/* Edycja ról — checkboxy */
+
+.admin-users-role-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 160px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.admin-users-role-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.admin-users-role-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+
+  accent-color: var(--admin-users-green);
+  cursor: pointer;
+}
+
+.admin-users-role-check input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Wybór przełożonego */
+
+.admin-users-supervisor-select {
+  width: 100%;
+  min-width: 200px;
+  max-width: 260px;
+  min-height: 38px;
+  padding: 7px 12px;
+
+  background: #ffffff;
+  color: var(--admin-users-dark);
+  border: 1px solid #b8ccbf;
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+
+  cursor: pointer;
+}
+
+.admin-users-supervisor-select:focus-visible {
+  outline: 3px solid var(--admin-users-green);
+  outline-offset: 4px;
+}
+
+/* Wiersz w trybie edycji */
+
+.admin-users-table tbody tr.admin-users-row--editing td {
+  background: #f0f7f2;
+}
+
 /* Urządzenia mobilne */
 
 @media (max-width: 600px) {
@@ -192,7 +294,8 @@ body:has(.admin-users-page) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .admin-users-table td {
+  .admin-users-table td,
+  .admin-users-edit {
     transition: none;
   }
 }

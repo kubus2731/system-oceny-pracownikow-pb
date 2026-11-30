@@ -1,12 +1,21 @@
 // Przykładowe dane użytkowników do panelu administratora.
 //
 // Docelowo ten plik zastąpimy danymi z backendu (GET /api/admin/users -> UserDto[]),
-// więc kształt pól jest zbliżony do UserDto:
-//   id, email, firstName, lastName, roles (List<String>), faculty, supervisorId
+// więc kształt pól odpowiada UserDto:
+//   id, email, firstName, lastName, roles (List<String>), unit (faculty.name),
+//   supervisorId (Long)
 //
-// Na potrzeby samej tabeli trzymamy tu dwa pola pomocnicze zamiast relacji:
-//   unit       -> nazwa jednostki (w UserDto to faculty.name)
-//   supervisor -> imię i nazwisko przełożonego (w UserDto to supervisorId)
+// unit         -> nazwa jednostki (w UserDto to faculty.name)
+// supervisorId -> id przełożonego (null oznacza brak przełożonego)
+
+// Dostępne role w systemie wraz z polskimi etykietami do wyświetlania.
+export const ROLE_OPTIONS = [
+  { value: "ROLE_ADMIN", label: "Administrator" },
+  { value: "ROLE_EMPLOYEE", label: "Pracownik" },
+  { value: "ROLE_MANAGER", label: "Przełożony" },
+  { value: "ROLE_COMMISSION", label: "Komisja" },
+];
+
 export const adminUsersMock = [
   {
     id: 1,
@@ -15,7 +24,7 @@ export const adminUsersMock = [
     email: "admin@uczelnia.edu.pl",
     roles: ["ROLE_ADMIN"],
     unit: "Wydział Informatyki",
-    supervisor: "—",
+    supervisorId: null,
   },
   {
     id: 2,
@@ -24,7 +33,7 @@ export const adminUsersMock = [
     email: "anna.nowak@uczelnia.edu.pl",
     roles: ["ROLE_MANAGER"],
     unit: "Wydział Informatyki",
-    supervisor: "Jan Kowalski",
+    supervisorId: 1,
   },
   {
     id: 3,
@@ -33,7 +42,7 @@ export const adminUsersMock = [
     email: "maria.wisniewska@uczelnia.edu.pl",
     roles: ["ROLE_EMPLOYEE"],
     unit: "Wydział Informatyki",
-    supervisor: "Anna Nowak",
+    supervisorId: 2,
   },
   {
     id: 4,
@@ -42,7 +51,7 @@ export const adminUsersMock = [
     email: "piotr.zielinski@uczelnia.edu.pl",
     roles: ["ROLE_EMPLOYEE", "ROLE_COMMISSION"],
     unit: "Wydział Mechaniczny",
-    supervisor: "Tomasz Lewandowski",
+    supervisorId: 5,
   },
   {
     id: 5,
@@ -51,7 +60,7 @@ export const adminUsersMock = [
     email: "tomasz.lewandowski@uczelnia.edu.pl",
     roles: ["ROLE_MANAGER"],
     unit: "Wydział Mechaniczny",
-    supervisor: "Jan Kowalski",
+    supervisorId: 1,
   },
   {
     id: 6,
@@ -60,6 +69,6 @@ export const adminUsersMock = [
     email: "katarzyna.wojcik@uczelnia.edu.pl",
     roles: ["ROLE_EMPLOYEE"],
     unit: "Wydział Elektryczny",
-    supervisor: "Anna Nowak",
+    supervisorId: 2,
   },
 ];
