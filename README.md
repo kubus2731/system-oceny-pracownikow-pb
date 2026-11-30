@@ -48,7 +48,8 @@ Pełny zakres opisuje [Dokument inicjujący projekt](docs/DIP.md).
 │   ├── application.yaml     # konfiguracja aplikacji
 │   └── db/migration/        # migracje Flyway (V1__..., V2__...)
 ├── src/test/                # testy
-├── docker-compose.yml       # kontenery (na razie PostgreSQL)
+├── Dockerfile               # wieloetapowy obraz backendu (Maven + JRE 21)
+├── docker-compose.yml       # kontenery (PostgreSQL + backend)
 └── pom.xml                  # zależności Maven
 ```
 
@@ -68,31 +69,44 @@ Pełny zakres opisuje [Dokument inicjujący projekt](docs/DIP.md).
    cd system-oceny-pracownikow-pb
    ```
 
-2. Uruchom bazę danych:
+2. Zbuduj i uruchom całość (baza PostgreSQL + backend):
    ```bash
-   docker compose up -d
+   docker compose up --build
    ```
+   - Backend buduje się z `Dockerfile` (wieloetapowy build: Maven, potem JRE 21).
+   - Kontener backendu czeka, aż baza zgłosi gotowość (healthcheck `pg_isready`), a następnie Flyway automatycznie wykonuje migracje przy starcie.
 
-3. Uruchom backend (Flyway sam utworzy tabele przy starcie):
-   ```bash
-   ./mvnw spring-boot:run      # Linux / macOS
-   mvnw.cmd spring-boot:run    # Windows
-   ```
+3. Backend działa pod adresem `http://localhost:8080`, baza pod `localhost:5432`.
 
-4. Backend działa pod adresem `http://localhost:8080`.
+> Uruchomienie w tle: `docker compose up --build -d`. Logi backendu: `docker compose logs -f backend`.
 
-> Docelowo całość (baza + backend + frontend) będzie startować jednym poleceniem `docker compose up --build`.
+### Uruchamianie backendu lokalnie (bez Dockera dla backendu)
 
-### Dane do bazy (środowisko lokalne)
+Jeśli chcesz uruchomić backend bezpośrednio z IDE/Mavena, wystartuj samą bazę, a potem backend:
 
-| Parametr | Wartość |
-|----------|---------|
-| Host | `localhost:5432` |
-| Baza | `soopu_db` |
-| Użytkownik | `postgres` |
-| Hasło | `haslo` |
+```bash
+docker compose up -d postgres
+./mvnw spring-boot:run      # Linux / macOS
+mvnw.cmd spring-boot:run    # Windows
+```
 
-To dane tylko do lokalnego developmentu, nie używać ich na produkcji.
+Backend domyślnie łączy się z `localhost:5432`, więc lokalnie działa bez dodatkowej konfiguracji.
+
+### Konfiguracja bazy (zmienne środowiskowe)
+
+Backend czyta dane połączenia ze zmiennych środowiskowych (z wartościami domyślnymi, dzięki czemu lokalnie działa `localhost`):
+
+| Zmienna | Wartość domyślna | Opis |
+|---------|------------------|------|
+| `DB_HOST` | `localhost` | Host bazy danych |
+| `DB_PORT` | `5432` | Port bazy danych |
+| `DB_NAME` | `soopu_db` | Nazwa bazy |
+| `DB_USER` | `postgres` | Użytkownik bazy |
+| `DB_PASSWORD` | `haslo` | Hasło użytkownika |
+
+W `docker-compose.yml` backend ma ustawione `DB_HOST=postgres` (nazwa serwisu), więc łączy się z kontenerem bazy wewnątrz sieci Docker.
+
+> Dane to wyłącznie środowisko lokalne — nie używać ich na produkcji.
 
 ### Testy
 

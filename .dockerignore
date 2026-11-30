@@ -1,0 +1,18 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.idea
+*.iml
+
+# Wynik budowy Mavena
+target
+
+# Frontend (osobny obraz, niepotrzebny w kontekście backendu)
+frontend
+
+# Dokumentacja i metadane
+docs
+*.md
