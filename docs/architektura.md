@@ -74,7 +74,6 @@ erDiagram
         varchar last_name
         timestamp created_at
         bigint faculty_id FK
-        bigint supervisor_id FK
     }
     ROLES {
         bigint id PK
