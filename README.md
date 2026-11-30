@@ -12,6 +12,7 @@ Aplikacja internetowa do okresowej oceny nauczycieli akademickich Politechniki B
 - [Uruchomienie](#uruchomienie)
 - [Sposób pracy](#sposób-pracy)
 - [Dokumentacja](#dokumentacja)
+- [Dokumentacja API (Swagger)](#dokumentacja-api-swagger)
 - [Zespół](#zespół)
 
 ## Funkcjonalności
@@ -117,10 +118,23 @@ To dane tylko do lokalnego developmentu, nie używać ich na produkcji.
 | `docs/architektura.md` | Opis architektury *(do dodania)* |
 | `docs/erd.png` | Diagram ERD *(do dodania)* |
 
+## Dokumentacja API (Swagger)
+
+Po uruchomieniu backendu dokumentacja REST API (springdoc-openapi) jest dostępna bez logowania:
+
+- **Swagger UI:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- **Specyfikacja OpenAPI (JSON):** [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
+
+Aby wypróbować chronione endpointy (np. `/api/admin/users`):
+
+1. Wywołaj `POST /api/auth/login` i skopiuj pole `token` z odpowiedzi.
+2. Kliknij **Authorize**, wklej token i zatwierdź.
+3. Endpointy administratora wymagają konta z rolą `ADMIN`.
+
 ## Zespół
 
 - Jakub Matusiewicz
 - Kinga Kardasz
 - Adam Boryszewski
 - Yelizaveta Anoshyna
-- Urszula Łokić
+- Aleks Łokić
