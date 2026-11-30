@@ -16,3 +16,7 @@ spring:
 jwt:
   secret: 0wmdYRDH62xzt1DLgqADjb2dRGdqBU1DT8HF2/u81Pg=
   expiration-ms: 3600000
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: true

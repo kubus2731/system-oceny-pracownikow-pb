@@ -12,9 +12,13 @@ import org.springframework.web.bind.annotation.RestController;
 import pl.studenci.systemocenypracownikowpb.dto.LoginRequest;
 import pl.studenci.systemocenypracownikowpb.dto.LoginResponse;
 import pl.studenci.systemocenypracownikowpb.security.JwtService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Autoryzacja", description = "Logowanie i wydawanie tokenów JWT")
 public class AuthController {
 
     private final AuthenticationManager authenticationManager;
@@ -25,6 +29,9 @@ public class AuthController {
         this.jwtService = jwtService;
     }
 
+    @Operation(summary = "Logowanie", description = "Zwraca token JWT po podaniu poprawnego e-maila i hasła.")
+    @ApiResponse(responseCode = "200", description = "Zalogowano, zwrócono token JWT")
+    @ApiResponse(responseCode = "401", description = "Błędny e-mail lub hasło")
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         Authentication auth =
