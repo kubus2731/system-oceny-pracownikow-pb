@@ -14,4 +14,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @EntityGraph(attributePaths = {"roles", "faculty", "supervisor"})
     List<User> findAllByOrderByIdAsc();
+
+    @EntityGraph(attributePaths = {"roles", "faculty", "supervisor"})
+    List<User> findAllBySupervisorIdOrderByIdAsc(Long supervisorId);
 }
