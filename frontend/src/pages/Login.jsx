@@ -1,13 +1,18 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { login } from "../services/auth";
 import "./Login.css";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
@@ -21,7 +26,17 @@ function Login() {
       return;
     }
 
-    setError("Logowanie nie zostało jeszcze podłączone do serwera.");
+    try {
+      setLoading(true);
+
+      await login(email.trim(), password);
+
+      navigate("/profile");
+    } catch (err) {
+      setError("Nie udało się zalogować. Sprawdź e-mail i hasło.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -50,7 +65,9 @@ function Login() {
 
         {error && <p className="login-error">{error}</p>}
 
-        <button type="submit">Zaloguj się</button>
+        <button type="submit" disabled={loading}>
+          {loading ? "Logowanie..." : "Zaloguj się"}
+        </button>
       </form>
     </div>
   );

@@ -17,9 +17,10 @@ export async function apiRequest(path, options = {}) {
         headers.Authorization = `Bearer ${token}`;
     }
 
+    const { skipAuth, ...fetchOptions } = options;
+
     const response = await fetch(`${API_URL}${path}`, {
-        ...options,
-        skipAuth: undefined,
+        ...fetchOptions,
         headers,
     });
 
