@@ -6,27 +6,21 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class TestControllerTest {
+class TestEndpointRemovedTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @Test
-    @WithMockUser(roles = "EMPLOYEE")
-    void pracownikNieMaDostepuDoListyUzytkownikow() throws Exception {
-        mockMvc.perform(get("/api/test/users"))
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
     @WithMockUser(roles = "ADMIN")
-    void adminMaDostepDoListyUzytkownikow() throws Exception {
+    void endpointTestowyZHaslamiJuzNieIstnieje() throws Exception {
         mockMvc.perform(get("/api/test/users"))
-                .andExpect(status().isOk());
+                .andExpect(status().isNotFound());
     }
 }
