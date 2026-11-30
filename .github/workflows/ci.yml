@@ -31,6 +31,9 @@ jobs:
       DB_NAME: soopu_db
       DB_USER: postgres
       DB_PASSWORD: haslo
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/soopu_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: haslo
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -58,7 +61,7 @@ jobs:
       - name: Build and verify with Maven
         run: |
           chmod +x mvnw
-          ./mvnw verify
+          ./mvnw verify -Dsurefire.printSummary=true -DtrimStackTrace=false
 
   frontend:
     runs-on: ubuntu-latest
