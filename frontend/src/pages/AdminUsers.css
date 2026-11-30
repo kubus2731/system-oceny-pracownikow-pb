@@ -1,0 +1,198 @@
+.admin-users-page,
+.admin-users-page * {
+  box-sizing: border-box;
+}
+
+body:has(.admin-users-page) {
+  margin: 0;
+  background: #f5f7f6;
+}
+
+.admin-users-page {
+  --admin-users-green: #15803d;
+  --admin-users-dark: #172b20;
+  --admin-users-muted: #5c6e63;
+  --admin-users-border: #e0e8e3;
+
+  width: min(100% - 64px, 1120px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 56px 0 40px;
+
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: var(--admin-users-dark);
+  text-align: left;
+}
+
+/* Nagłówek strony */
+
+.admin-users-page .admin-users-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--admin-users-green);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 1.6px;
+}
+
+.admin-users-page-header {
+  margin-bottom: 32px;
+}
+
+.admin-users-page .admin-users-page-header h1 {
+  margin: 0;
+  color: var(--admin-users-dark);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.admin-users-page .admin-users-page-header p {
+  margin: 12px 0 0;
+  color: var(--admin-users-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Karta z tabelą */
+
+.admin-users-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--admin-users-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgb(23 43 32 / 4%);
+}
+
+.admin-users-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-users-table-wrapper:focus-visible {
+  outline: 3px solid var(--admin-users-green);
+  outline-offset: 4px;
+}
+
+/* Tabela */
+
+.admin-users-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.admin-users-table th {
+  padding: 14px 20px;
+
+  background: #f1f6f3;
+  color: #476351;
+  border-bottom: 1px solid var(--admin-users-border);
+
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-users-table td {
+  padding: 18px 20px;
+
+  color: var(--admin-users-dark);
+  border-bottom: 1px solid #edf1ee;
+
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+
+  transition: background-color 160ms ease;
+}
+
+.admin-users-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-users-table tbody tr:hover td {
+  background: #f7fbf8;
+}
+
+.admin-users-table .admin-users-last-name {
+  font-weight: 600;
+}
+
+/* Role jako etykiety */
+
+.admin-users-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-users-role {
+  display: inline-block;
+  padding: 4px 10px;
+
+  background: #f2f5f3;
+  color: #476351;
+  border: 1px solid #e4ebe6;
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Opis tabeli dostępny dla czytników ekranu */
+
+.admin-users-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Urządzenia mobilne */
+
+@media (max-width: 600px) {
+  .admin-users-page {
+    width: calc(100% - 32px);
+    padding: 32px 0;
+  }
+
+  .admin-users-page-header {
+    margin-bottom: 24px;
+  }
+
+  .admin-users-table th {
+    padding: 12px 16px;
+  }
+
+  .admin-users-table td {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-users-table td {
+    transition: none;
+  }
+}
