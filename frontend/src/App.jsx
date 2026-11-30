@@ -21,7 +21,7 @@ function App() {
       <Route
         path="/admin/users"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRole="ROLE_ADMIN">
             <AdminUsers />
           </ProtectedRoute>
         }
