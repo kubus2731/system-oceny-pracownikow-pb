@@ -3,7 +3,7 @@ package pl.studenci.systemocenypracownikowpb.controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import pl.studenci.systemocenypracownikowpb.entity.Faculty;
+import pl.studenci.systemocenypracownikowpb.dto.FacultyDto;
 import pl.studenci.systemocenypracownikowpb.repository.FacultyRepository;
 
 import java.util.List;
@@ -19,7 +19,10 @@ public class FacultyController {
     }
 
     @GetMapping
-    public List<Faculty> getAllFaculties() {
-        return facultyRepository.findAll();
+    public List<FacultyDto> getAllFaculties() {
+        return facultyRepository.findAll().stream()
+                .map(FacultyDto::from)
+                .toList();
     }
+
 }
