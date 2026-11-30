@@ -26,12 +26,12 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      DB_HOST: postgres
+      DB_HOST: localhost
       DB_PORT: '5432'
       DB_NAME: soopu_db
       DB_USER: postgres
       DB_PASSWORD: haslo
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/soopu_db
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/soopu_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: haslo
     steps:
@@ -44,19 +44,6 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
           cache: 'maven'
-
-      - name: Wait for PostgreSQL
-        run: |
-          for i in $(seq 1 30); do
-            if (echo > /dev/tcp/"${DB_HOST}"/"${DB_PORT}") 2>/dev/null; then
-              echo "PostgreSQL is ready"
-              exit 0
-            fi
-            echo "Waiting for PostgreSQL... (${i}/30)"
-            sleep 2
-          done
-          echo "PostgreSQL did not become ready in time" >&2
-          exit 1
 
       - name: Build and verify with Maven
         run: |
