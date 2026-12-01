@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { logout } from "../services/auth";
+import { Link, useNavigate } from "react-router-dom";
+import { hasRole, logout } from "../services/auth";
 import { apiRequest } from "../services/api";
 import Subordinates from "./Subordinates";
 import "./Profile.css";
 
 function Profile() {
   const navigate = useNavigate();
+  const isAdmin = hasRole("ROLE_ADMIN");
 
   const [user, setUser] = useState({
     firstName: "Anna",
@@ -51,6 +52,11 @@ function Profile() {
         <h1>Profil użytkownika</h1>
         <p>Twoje dane w Systemie Oceny Okresowej Pracowników.</p>
       </div>
+      {isAdmin && (
+        <Link to="/admin/users" className="profile-admin-link">
+          Panel administratora
+        </Link>
+      )}
     </header>
 
     {loading && (
