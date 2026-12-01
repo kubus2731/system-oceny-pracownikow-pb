@@ -16,7 +16,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.Mockito.when;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -56,7 +55,7 @@ class MeControllerTest {
         var auth = new UsernamePasswordAuthenticationToken(
                 "jan.kowalski@pb.edu.pl", null, List.of());
 
-        mockMvc.perform(get("/api/me").with(authentication(auth)))
+        mockMvc.perform(get("/api/me").principal(auth))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.email").value("jan.kowalski@pb.edu.pl"))
                 .andExpect(jsonPath("$.position").value("Adiunkt"))
@@ -82,7 +81,7 @@ class MeControllerTest {
         var auth = new UsernamePasswordAuthenticationToken(
                 "przelozony@pb.edu.pl", null, List.of());
 
-        mockMvc.perform(get("/api/me/subordinates").with(authentication(auth)))
+        mockMvc.perform(get("/api/me/subordinates").principal(auth))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].email").value("podwladny@pb.edu.pl"))
