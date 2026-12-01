@@ -1,23 +1,27 @@
+import { useEffect, useState } from "react";
+import { apiRequest } from "../services/api";
 import "./Subordinates.css";
 
 function Subordinates() {
-  // Tymczasowe dane – później pobierzemy je z /api/me/subordinates
-  const subordinates = [
-    {
-      id: 1,
-      firstName: "Jan",
-      lastName: "Nowak",
-      position: "Asystent",
-      unit: "Wydział Informatyki",
-    },
-    {
-      id: 2,
-      firstName: "Maria",
-      lastName: "Wiśniewska",
-      position: "Adiunkt",
-      unit: "Wydział Informatyki",
-    },
-  ];
+  const [subordinates, setSubordinates] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchSubordinates() {
+      try {
+        setLoading(true);
+        const data = await apiRequest("/api/me/subordinates");
+        setSubordinates(data);
+      } catch (err) {
+        setError("Nie udało się pobrać listy podwładnych.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchSubordinates();
+  }, []);
 
   return (
     <section className="subordinates">
@@ -34,7 +38,15 @@ function Subordinates() {
         </div>
       </header>
 
-      {subordinates.length === 0 ? (
+      {loading ? (
+        <p className="profile-message" role="status">
+          Ładowanie listy podwładnych...
+        </p>
+      ) : error ? (
+        <p className="profile-message profile-message--error" role="alert">
+          {error}
+        </p>
+      ) : subordinates.length === 0 ? (
         <div className="subordinates-empty">
           <h3>Brak podwładnych</h3>
           <p>
@@ -72,10 +84,10 @@ function Subordinates() {
                   </td>
                   <td>
                     <span className="subordinates-position">
-                      {person.position}
+                      {person.position || "—"}
                     </span>
                   </td>
-                  <td>{person.unit}</td>
+                  <td>{person.faculty?.name || "Nie przypisano"}</td>
                 </tr>
               ))}
             </tbody>
