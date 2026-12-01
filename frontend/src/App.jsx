@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
+import AdminUsers from "./pages/AdminUsers";
 import ProtectedRoute from "./ProtectedRoute";
 
 function App() {
@@ -13,6 +14,15 @@ function App() {
         element={
           <ProtectedRoute>
             <Profile />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/users"
+        element={
+          <ProtectedRoute requiredRole="ROLE_ADMIN">
+            <AdminUsers />
           </ProtectedRoute>
         }
       />
