@@ -11,9 +11,11 @@ public record UserDto(
         String email,
         String firstName,
         String lastName,
+        String position,
         LocalDateTime createdAt,
         List<String> roles,
-        FacultyDto faculty
+        FacultyDto faculty,
+        Long supervisorId
 ) {
 
     public static UserDto from(User user) {
@@ -23,15 +25,18 @@ public record UserDto(
                 .toList();
         // faculty jest LAZY: getter wywołujemy tylko tutaj, a do JSON-a trafia już zwykły FacultyDto
         FacultyDto faculty = user.getFaculty() == null ? null : FacultyDto.from(user.getFaculty());
+        Long supervisorId = user.getSupervisor() == null ? null : user.getSupervisor().getId();
 
         return new UserDto(
                 user.getId(),
                 user.getEmail(),
                 user.getFirstName(),
                 user.getLastName(),
+                user.getPosition(),
                 user.getCreatedAt(),
                 roleNames,
-                faculty
+                faculty,
+                supervisorId
         );
     }
 }
