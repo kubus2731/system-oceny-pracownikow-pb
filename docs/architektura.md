@@ -62,7 +62,7 @@ Przepływ żądania: **Controller → Service → Repository → Baza**.
 
 ## 4. Model danych (ERD)
 
-Stan bazy na koniec sprintu 1 (migracje V1–V4):
+Stan bazy po sprincie 2 (migracje V1–V8):
 
 ```mermaid
 erDiagram
@@ -72,6 +72,7 @@ erDiagram
         varchar password
         varchar first_name
         varchar last_name
+        varchar position
         timestamp created_at
         bigint faculty_id FK
         bigint supervisor_id FK
@@ -115,6 +116,7 @@ erDiagram
     USERS ||--o{ USER_ROLES : "ma"
     ROLES ||--o{ USER_ROLES : "przypisana"
     FACULTIES |o--o{ USERS : "zatrudnia"
+    USERS |o--o{ USERS : "przełożony"
     USERS ||--o{ EVALUATION_SHEETS : "posiada"
     EVALUATION_SHEETS ||--o{ SHEET_CRITERIA_SCORES : "zawiera"
     EVALUATION_CRITERIA ||--o{ SHEET_CRITERIA_SCORES : "oceniane w"
@@ -122,7 +124,6 @@ erDiagram
 
 ### Planowane zmiany modelu
 
-- **Sprint 2:** relacja przełożony → podwładny (`users.supervisor_id`), stanowisko pracownika.
 - **Sprint 3:** hierarchia obszar → kategoria → osiągnięcie zamiast płaskiej tabeli `evaluation_criteria`, okresy oceny i wersjonowanie systemów oceny.
 - **Sprint 4:** tabela osiągnięć pracownika i załączników.
 
