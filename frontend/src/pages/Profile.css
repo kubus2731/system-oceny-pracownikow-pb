@@ -101,6 +101,26 @@ body:has(.profile-page) {
   outline-offset: 4px;
 }
 
+/* Kontener linków administratora (wiele akcji obok siebie) */
+
+.profile-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-admin-link--secondary {
+  background: #ffffff;
+  color: #166534;
+  border-color: #b8ccbf;
+}
+
+.profile-admin-link--secondary:hover {
+  background: #edf7f0;
+  border-color: var(--profile-green);
+}
+
 /* Główna karta profilu */
 
 .profile-card {
