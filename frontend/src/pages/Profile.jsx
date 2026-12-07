@@ -69,9 +69,17 @@ function Profile() {
         </div>
 
         {isAdmin && (
-          <Link to="/admin/users" className="profile-admin-link">
-            Panel administratora
-          </Link>
+          <div className="profile-admin-actions">
+            <Link to="/admin/users" className="profile-admin-link">
+              Panel administratora
+            </Link>
+            <Link
+              to="/admin/evaluation-systems"
+              className="profile-admin-link profile-admin-link--secondary"
+            >
+              Systemy oceny
+            </Link>
+          </div>
         )}
       </header>
 
