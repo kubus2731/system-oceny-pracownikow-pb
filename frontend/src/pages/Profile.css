@@ -101,6 +101,12 @@ body:has(.profile-page) {
   outline-offset: 4px;
 }
 
+.profile-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* Główna karta profilu */
 
 .profile-card {
@@ -405,6 +411,11 @@ body:has(.profile-page) {
 
   .profile-page .profile-logout {
     width: 100%;
+  }
+
+  .profile-admin-actions {
+    width: 100%;
+    flex-direction: column;
   }
 
   .profile-admin-link {
