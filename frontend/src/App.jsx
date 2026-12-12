@@ -3,6 +3,7 @@ import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import AdminUsers from "./pages/AdminUsers";
 import ProtectedRoute from "./ProtectedRoute";
+import EvaluationSystem from "./pages/EvaluationSystem";
 
 function App() {
   return (
@@ -25,6 +26,11 @@ function App() {
             <AdminUsers />
           </ProtectedRoute>
         }
+      />
+
+      <Route
+        path="/evaluation-system"
+        element={<EvaluationSystem />}
       />
 
       <Route path="*" element={<Navigate to="/login" replace />} />
