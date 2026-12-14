@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import AdminUsers from "./pages/AdminUsers";
+import AdminEvaluationPeriods from "./pages/AdminEvaluationPeriods";
 import ProtectedRoute from "./ProtectedRoute";
 import EvaluationSystem from "./pages/EvaluationSystem";
 
@@ -29,9 +30,18 @@ function App() {
       />
 
       <Route
-        path="/evaluation-system"
-        element={<EvaluationSystem />}
-      />
+          path="/admin/evaluation-periods"
+          element={
+            <ProtectedRoute requiredRole="ROLE_ADMIN">
+              <AdminEvaluationPeriods />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/evaluation-system"
+          element={<EvaluationSystem />}
+        />
 
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
