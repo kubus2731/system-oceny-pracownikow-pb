@@ -38,6 +38,9 @@ public class EvaluationSystem {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @Column(nullable = false, length = 20)
+    private String status = "ACTIVE";
+
     @OneToMany(mappedBy = "system", fetch = FetchType.LAZY)
     private List<EvaluationArea> areas = new ArrayList<>();
 }

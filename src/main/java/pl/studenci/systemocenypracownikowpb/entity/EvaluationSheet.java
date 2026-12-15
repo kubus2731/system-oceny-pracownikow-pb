@@ -32,4 +32,8 @@ public class EvaluationSheet {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "evaluation_system_id")
+    private EvaluationSystem evaluationSystem;
 }
