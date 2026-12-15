@@ -31,7 +31,6 @@ function App() {
       />
 
       <Route
-        <Route
           path="/admin/evaluation-systems"
           element={
             <ProtectedRoute requiredRole="ROLE_ADMIN">
