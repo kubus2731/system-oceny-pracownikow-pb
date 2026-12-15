@@ -74,10 +74,16 @@ function Profile() {
               Panel administratora
             </Link>
             <Link
-              to="/admin/evaluation-systems"
-              className="profile-admin-link profile-admin-link--secondary"
-            >
-              Systemy oceny
+            to="/admin/evaluation-systems"
+            className="profile-admin-link profile-admin-link--secondary"
+          >
+            Systemy oceny
+          </Link>
+          <Link
+            to="/admin/evaluation-periods"
+            className="profile-admin-link profile-admin-link--secondary"
+          >
+            Okresy oceny
             </Link>
           </div>
         )}

@@ -30,7 +30,7 @@ Całość: 11 sprintów, z czego 5 w semestrze zimowym i 6 w letnim.
 
 ### Sprint 3: Definiowanie systemów oceny
 - Struktura hierarchiczna: obszar → kategoria → osiągnięcie
-- 3 główne kategorie, w których zdobywa się punkty
+- 2 obszary punktowane zgodnie z regulaminem: działalność naukowo-badawcza i dydaktyczno-organizacyjna (zob. `decyzje.md`, D-01)
 - Okresy oceny i kilka systemów oceny działających równolegle
 - Minima oceny zgodne z regulaminem
 - Wersjonowanie definicji, żeby zmiana regulaminu nie psuła starych ocen

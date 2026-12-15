@@ -122,9 +122,111 @@ erDiagram
     EVALUATION_CRITERIA ||--o{ SHEET_CRITERIA_SCORES : "oceniane w"
 ```
 
+### 4.1. Model systemu oceny (projekt – sprint 3)
+
+Projekt struktury do definiowania systemów oceny zgodnie z Regulaminem oceny NA PB (Zarządzenie 112/2022 ze zm.). Szczegółowy opis pól, sposobów naliczania punktów i minimów: [`model-systemu-oceny.md`](model-systemu-oceny.md). Uzasadnienie decyzji: [`decyzje.md`](decyzje.md) (D-01 – D-05).
+
+```mermaid
+erDiagram
+    EVALUATION_SYSTEMS {
+        bigint id PK
+        varchar code UK
+        varchar name
+    }
+    EVALUATION_SYSTEM_VERSIONS {
+        bigint id PK
+        bigint system_id FK
+        int version_no
+        varchar status "DRAFT / ACTIVE / ARCHIVED"
+        varchar legal_basis
+        numeric distinction_multiplier
+        timestamp created_at
+        timestamp activated_at
+    }
+    EVALUATION_AREAS {
+        bigint id PK
+        bigint version_id FK
+        varchar code "NB / DO"
+        varchar name
+        int sort_order
+    }
+    EVALUATION_CATEGORIES {
+        bigint id PK
+        bigint area_id FK
+        bigint parent_id FK "podsekcja, np. II.1"
+        varchar code "np. II"
+        varchar name
+        int sort_order
+    }
+    ACHIEVEMENT_TYPES {
+        bigint id PK
+        bigint category_id FK
+        varchar code "np. II.1.1"
+        varchar name
+        varchar scoring_type "FIXED / VARIANTS / PER_UNIT / RANGE / EXTERNAL / COMMITTEE"
+        numeric points
+        numeric min_points
+        numeric max_points
+        varchar unit
+        numeric annual_limit
+        boolean per_year
+        boolean split_between_authors
+        varchar verifying_unit
+        text notes
+        int sort_order
+    }
+    ACHIEVEMENT_TYPE_VARIANTS {
+        bigint id PK
+        bigint achievement_type_id FK
+        varchar label
+        numeric points
+        int sort_order
+    }
+    POSITION_THRESHOLDS {
+        bigint id PK
+        bigint version_id FK
+        varchar position
+        int annual_min_points
+    }
+    GROUP_AREA_RULES {
+        bigint id PK
+        bigint version_id FK
+        varchar employee_group "BADAWCZA / BADAWCZO_DYDAKTYCZNA / DYDAKTYCZNA"
+        bigint area_id FK
+        numeric min_share_percent
+        bigint supplement_from_area_id FK
+        numeric max_supplement_percent
+    }
+    EVALUATION_PERIODS {
+        bigint id PK
+        bigint version_id FK
+        varchar name
+        date start_date
+        date end_date
+        varchar status "PLANNED / OPEN / CLOSED"
+    }
+
+    EVALUATION_SYSTEMS ||--o{ EVALUATION_SYSTEM_VERSIONS : "ma wersje"
+    EVALUATION_SYSTEM_VERSIONS ||--o{ EVALUATION_AREAS : "zawiera"
+    EVALUATION_AREAS ||--o{ EVALUATION_CATEGORIES : "zawiera"
+    EVALUATION_CATEGORIES |o--o{ EVALUATION_CATEGORIES : "podkategorie"
+    EVALUATION_CATEGORIES ||--o{ ACHIEVEMENT_TYPES : "zawiera"
+    ACHIEVEMENT_TYPES ||--o{ ACHIEVEMENT_TYPE_VARIANTS : "warianty"
+    EVALUATION_SYSTEM_VERSIONS ||--o{ POSITION_THRESHOLDS : "minima"
+    EVALUATION_SYSTEM_VERSIONS ||--o{ GROUP_AREA_RULES : "reguły grup"
+    EVALUATION_AREAS ||--o{ GROUP_AREA_RULES : "dotyczy"
+    EVALUATION_SYSTEM_VERSIONS ||--o{ EVALUATION_PERIODS : "obowiązuje w"
+```
+
+**Najważniejsze zasady:**
+- Wszystko poniżej wersji (obszary, kategorie, typy osiągnięć, minima, reguły) należy do **jednej wersji** systemu. Nowa wersja = kopia drzewa.
+- Wersja `ACTIVE` jest tylko do odczytu.
+- Okres oceny wskazuje na konkretną wersję, więc stare oceny liczą się według dawnych zasad.
+- Tabele `evaluation_criteria` i `sheet_criteria_scores` zostaną usunięte (D-02).
+
 ### Planowane zmiany modelu
 
-- **Sprint 3:** hierarchia obszar → kategoria → osiągnięcie zamiast płaskiej tabeli `evaluation_criteria`, okresy oceny i wersjonowanie systemów oceny.
+- **Sprint 3:** model systemu oceny z sekcji 4.1 (migracje V9+), usunięcie `evaluation_criteria` i `sheet_criteria_scores`; w `users` grupa pracowników (`employee_group`) oraz stanowisko jako kod zgodny z `position_thresholds`.
 - **Sprint 4:** tabela osiągnięć pracownika i załączników.
 
 ## 5. Kluczowe decyzje techniczne

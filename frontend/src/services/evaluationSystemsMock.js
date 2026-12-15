@@ -426,3 +426,12 @@ export function deleteAchievement(systemId, areaId, categoryId, achievementId) {
     )
   );
 }
+
+// Lista wersji do wyboru w panelu okresów oceny (AdminEvaluationPeriods).
+const STATUS_LABELS = { ACTIVE: "aktywna", DRAFT: "szkic", ARCHIVED: "archiwalna" };
+
+export const evaluationSystemsMock = getEvaluationSystems().map((system) => ({
+  id: system.id,
+  name: system.name,
+  version: STATUS_LABELS[system.status] ?? system.status,
+}));
